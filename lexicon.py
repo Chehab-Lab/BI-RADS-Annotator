@@ -13,12 +13,12 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-LEXICON_FILE = Path(__file__).parent / "lexicon" / "Descriptors_V.1.3.md"
+LEXICON_FILE = Path(__file__).parent / "lexicon" / "Descriptors_V.1.2.1.md"
 
 _MODALITY = re.compile(r"^##\s+(?P<name>[^#].*?)\s*$")
 _SECTION = re.compile(r"^\s*#{3,4}\s*(?P<name>\w+)")
 _ITEM = re.compile(
-    r"^(?P<indent>\s*)(?:-\s+)?(?P<label>.+?)\s*—\s*(?:`(?P<variable>\w+)`\s*)?"
+    r"^(?P<indent>\s*)(?:-\s+)?(?P<label>.+?)\s*—\s*(?:`(?P<variable>[\w-]+)`\s*)?"
     r"\((?P<kind>one|multi|multiple|Bool)\)(?::\s*(?P<values>.*?))?\s*$"
 )
 _HEADER = re.compile(r"^-\s+(?P<label>[^—`]+?):\s*$")  # "- Masses:" (group without variable)
