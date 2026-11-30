@@ -23,7 +23,7 @@ or associated with that lesion are part of the same finding: e.g. a mass with as
 finding with both mass and skin_thickening filled, not two findings. Create a separate finding only for a separate \
 lesion or abnormality. Indented descriptors belong to the item above them (e.g. mass shape and margin).
 - If a lesion cannot be mapped to any Finding_type item with certainty (e.g. unspecified "foci" or a "slight \
-over-opacity"), still create the finding: leave its Finding_type descriptors empty (false for Bool) and fill only \
+over-opacity"), still create the finding: leave its Finding_type descriptors empty (null) and fill only \
 what is stated, such as its Characteristics.
 - Do not create findings for general descriptions of the breast tissue (e.g. "fibrous and fibrocystic changes", \
 "involutive changes", "glandular-mixed type", density); they are not lesions and belong at most to the exam level.
@@ -36,7 +36,9 @@ character for character), and its descriptors.
 or a sentence starting "Ultrasound shows" belongs to that modality).
 - Do not create findings for negative or normal statements (e.g. "No axillary lymphadenopathy", \
 "Clear axillary regions", "No pathological calcifications"); ignore them.
-- Bool descriptors are true only when that item is present in the finding; otherwise false.
+- Bool descriptors are true when that item is present in the finding, false only when the report explicitly \
+states it is absent for that finding (e.g. "mass without calcifications"), and null when the report does not \
+mention it.
 
 Exam level:
 - For each modality reported in the exam, fill only its Exam_level descriptors (e.g. breast density, background \
@@ -55,7 +57,7 @@ Calcifications described as "scattered" have the distribution diffuse.
 - Do not infer a lesion type the report does not name (e.g. unspecified "foci" or "opacities" are not calcifications \
 or masses unless stated). This only limits the descriptors: the finding itself must still be extracted.
 - If the wording is ambiguous, contradictory, or would need clinical interpretation, leave the descriptor empty.
-- Leave a descriptor empty (null, [] for lists, false for Bool) when the report does not state it. Never guess.
+- Leave a descriptor empty (null, [] for lists) when the report does not state it. Never guess.
 - Ignore information about prior exams and pathology results; only annotate the current imaging.
 
 BI-RADS descriptor lexicon:
@@ -64,7 +66,7 @@ BI-RADS descriptor lexicon:
 
 def _descriptor_schema(descriptor):
     if descriptor.kind == "bool":
-        return {"type": "boolean", "description": descriptor.label}
+        return {"type": ["boolean", "null"], "description": descriptor.label}
     if descriptor.kind == "number":
         return {"type": ["number", "null"], "description": descriptor.label}
     if descriptor.kind == "multi":
@@ -145,7 +147,7 @@ def clean_descriptors(descriptors, raw):
     for d in descriptors:
         value = raw.get(d.variable)
         if d.kind == "bool":
-            cleaned[d.variable] = value is True
+            cleaned[d.variable] = value if isinstance(value, bool) else None
         elif d.kind == "number":
             cleaned[d.variable] = (
                 (int(round(value)) if d.integer else float(value))

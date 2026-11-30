@@ -19,7 +19,7 @@ The page has a title bar with a **download** icon and a **settings** icon (annot
   - **Findings:** one finding per lesion. A finding is simply a set of attributes: every `Finding_type` and `Characteristics` attribute of its modality is listed, with no grouping (a mass with associated skin thickening is one finding with `mass`, its shape/margin and `skin_thickening` filled). Changing a finding's modality re-extracts its attributes for the new modality.
   - Findings can be deleted (with a confirmation) or added. A new finding starts empty, or, if you paste the report excerpt it is based on, is highlighted and has its attributes extracted from that excerpt. Findings are renumbered `F1`, `F2`, … after each change.
   - Negative statements ("No axillary lymphadenopathy") and general tissue descriptions ("fibrocystic changes") do not create findings. Exact duplicate findings are dropped.
-  - Values are shown in readable form (`Heterogeneously dense`, `10 o'clock`) but exported as lexicon values (`heterogeneously_dense`, `clock_10`). Attributes not stated in the report are left empty (`null`, `[]` for multi-value, `false` for Bool).
+  - Values are shown in readable form (`Heterogeneously dense`, `10 o'clock`) but exported as lexicon values (`heterogeneously_dense`, `clock_10`). Attributes not stated in the report are left empty (`null`, or `[]` for multi-value). Bool attributes have three states: `true` (present), `false` (explicitly stated as absent, e.g. "mass without calcifications") and `null` (not stated); in the app they are Yes/No toggles, left unselected when not stated.
 - **Download:** enter your name under settings, then click the download icon.
 
 ## Run

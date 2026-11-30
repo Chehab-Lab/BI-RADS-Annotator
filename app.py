@@ -339,7 +339,9 @@ def descriptor_widget(scope, d, defaults):
         default = defaults.get(d.variable, d.empty())
         state[key] = list(default) if d.kind == "multi" else default
     if d.kind == "bool":
-        st.checkbox(d.label, key=key, help=d.variable)
+        # nothing selected = not stated (null); No = explicitly stated as absent (false)
+        st.segmented_control(d.label, [True, False], key=key, format_func=lambda v: "Yes" if v else "No",
+                             help=f"{d.variable}: leave unselected when not stated")
     elif d.kind == "number":
         st.number_input(
             d.label, key=key, min_value=0 if d.integer else 0.0, step=1 if d.integer else 0.1,
@@ -354,7 +356,7 @@ def descriptor_widget(scope, d, defaults):
 
 
 def descriptor_grid(scope, descriptors, defaults):
-    """Value pickers in two columns, then checkboxes in three."""
+    """Value pickers in two columns, then Yes/No toggles in three."""
     for kinds, n in (({"one", "multi", "number"}, 2), ({"bool"}, 3)):
         batch = [d for d in descriptors if d.kind in kinds]
         if batch:

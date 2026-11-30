@@ -35,10 +35,14 @@ class Descriptor:
     integer: bool = False
 
     def empty(self):
-        return {"multi": [], "bool": False}.get(self.kind)
+        """Value of a descriptor the report does not state: [] for lists, otherwise null.
+
+        For Bool, null means not stated, true present and false explicitly stated as absent.
+        """
+        return [] if self.kind == "multi" else None
 
     def is_filled(self, value):
-        return value not in (None, [], False)
+        return value is not None and value != []
 
 
 @dataclass(frozen=True)
