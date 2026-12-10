@@ -8,6 +8,7 @@ Modified parts:
 - Location in breast (one -> multiple)
 - Location in breast in every modality: variables added to match mammography
 - Implant integrity added in MRI as an independent variable
+- Ultrasound: Laterality: bilateral added to match the other modalities
 
 ## Mammography
 
@@ -98,7 +99,7 @@ Modified parts:
 
 #### Characteristics
 
-- Laterality — `laterality` (one): right, left
+- Laterality — `laterality` (one): right, left, bilateral
 - Location in breast — `location_in_breast` (multiple): clock_1..clock_12, upper_outer, upper_inner, lower_outer, lower_inner, retroareolar, central, axillary_tail
 - Depth — `depth` (one): anterior, middle, posterior
 - Distance from nipple — `distance_from_nipple_cm` (one): number
@@ -139,8 +140,8 @@ Modified parts:
 - Peritumoral edema — `peritumoral_edema` (Bool)
 - High T1 duct signal — `high_t1_duct_signal` (Bool)
 - Cyst — `cyst` (Bool)
-- Postoperative fluid colleciton — `postoperative_fluid_collection` (Bool)
-- Post therapy skin ad trabecular thickening — `post_therapy_skin_and_trabecular_thickening` (Bool)
+- Postoperative fluid collection — `postoperative_fluid_collection` (Bool)
+- Post therapy skin and trabecular thickening — `post_therapy_skin_and_trabecular_thickening` (Bool)
 - Non enhancing mass — `non_enhancing_mass` (Bool)
 - Signal void — `signal_void` (Bool)
 - Fat necrosis — `fat_necrosis` (Bool)
